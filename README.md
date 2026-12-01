@@ -2,9 +2,11 @@
 
 A help desk in the spirit of Zendesk or Freshdesk: customers open tickets (through the app, a website widget, an API, or plain email), agents work them against deadlines, and admins can see how fast and how well each person is doing.
 
-I built it to practice the parts of web development that tutorials usually skip: multi-tenant data, permissions, background jobs, real-time updates, and business rules that interact with each other.
+It demonstrates the parts of a production web app that tutorials usually skip: multi-tenant data, permissions, background jobs, real-time updates, and business rules that interact with each other.
 
-<!-- Add screenshots here after you run it: dashboard, ticket detail, performance page -->
+**Live demo:** https://support-desk-56f.pages.dev. Use the demo buttons on the login page. The first load can take up to a minute because the API runs on a free hosting plan.
+
+<!-- Add screenshots here: dashboard, ticket detail, performance page -->
 
 ## What it does
 

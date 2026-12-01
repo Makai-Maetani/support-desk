@@ -1,6 +1,6 @@
 # How it works
 
-A guided tour of the code, written so you can explain it. Start with a ticket's life and follow it through the files.
+A guided tour of the code, Start with a ticket's life and follow it through the files.
 
 ## A ticket's life
 
@@ -44,7 +44,7 @@ Socket.IO authenticates with the same JWT. Staff join a room per organization; c
 - **Out**: queued in pg-boss with retries and exponential backoff. Notification emails carry `References` headers and a `[#123]` subject tag.
 - **In** (`inbound.js`): an IMAP poll job reads unread mail. A message is matched to a ticket by its `In-Reply-To` / `References` headers, then by `[#123]` in the subject. Quoted text is stripped. Duplicates are ignored by Message-ID, automated mail (`Auto-Submitted`, `Precedence: bulk`, no-reply senders) is skipped. The organization is chosen by the `+tag` in the address, e.g. `support+northwind@gmail.com`.
 
-## Likely interview questions
+## Design questions
 
 **Why Postgres for the job queue?** One less moving part, transactional with the rest of the data, plenty for this volume. I'd move to Redis/BullMQ or a managed queue if throughput became an issue.
 

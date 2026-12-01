@@ -27,7 +27,7 @@ function PublicLayout({ children, narrow }) {
       </header>
       <main className={`public-main ${narrow ? 'narrow' : ''}`}>{children}</main>
       <footer className="public-foot">
-        Built by Mak as a portfolio project. <a href="https://github.com/Makai-Maetani/support-desk" target="_blank" rel="noreferrer">Source on GitHub</a>
+        Support Desk: a full-stack help desk application. <a href="https://github.com/Makai-Maetani/support-desk" target="_blank" rel="noreferrer">View the source on GitHub</a>
       </footer>
     </div>
   );
@@ -48,7 +48,7 @@ export function Landing() {
       <section className="hero">
         <div className="hero-copy">
           <h1>A help desk that keeps its promises</h1>
-          <p className="hero-sub">Tickets, deadlines, and the people who answer them, in one calm place. Built to show how a real support tool works under the hood.</p>
+          <p className="hero-sub">Tickets, deadlines, and the people who answer them, in one calm place.</p>
           <div className="row row-wrap">
             <Link to="/register" className="btn btn-primary">Create your organization</Link>
             <Link to="/login" className="btn">Log in or try the demo</Link>
