@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget demo - a customer's website</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fbf7ef; color: #2d2a26; margin: 0; }
+    main { max-width: 640px; margin: 12vh auto; padding: 0 20px; }
+    h1 { font-size: 2rem; margin-bottom: .4rem; }
+    code { background: #f0e8d8; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Maple &amp; Oak Furniture</h1>
+    <p>This page pretends to be a customer's website. The round button in the corner is the Support Desk widget, installed with a single script tag.</p>
+    <p>Add <code>?key=pk_live_...</code> to this page's URL (the key from Settings, API access) to try it with your own organization.</p>
+  </main>
+  <script>
+    var key = new URLSearchParams(location.search).get('key');
+    if (key) {
+      var s = document.createElement('script');
+      s.src = '/widget.js'; s.setAttribute('data-key', key);
+      s.setAttribute('data-title', 'Need help?'); s.setAttribute('data-color', '#2f9e8f');
+      s.setAttribute('data-meta', '{"site":"maple-oak.example","plan":"demo"}');
+      document.body.appendChild(s);
+    } else {
+      document.querySelector('main').insertAdjacentHTML('beforeend', '<p><b>No key in the URL yet, so the widget is not loaded.</b></p>');
+    }
+  </script>
+</body>
+</html>

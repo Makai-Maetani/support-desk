@@ -1,0 +1,34 @@
+# Render Blueprint: New > Blueprint > pick this repo. Only the API is hosted here;
+# the React app goes on Cloudflare Pages (see docs/SETUP.md).
+services:
+  - type: web
+    name: support-desk-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL        # Neon connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL          # e.g. https://support-desk.pages.dev
+        sync: false
+      - key: PUBLIC_API_URL      # e.g. https://support-desk-api.onrender.com
+        sync: false
+      - key: BREVO_API_KEY       # outgoing email (Render's free plan blocks SMTP)
+        sync: false
+      - key: MAIL_FROM           # the sender address you verified in Brevo
+        sync: false
+      - key: SMTP_USER           # Gmail address, used for reading the support inbox
+        sync: false
+      - key: SMTP_PASS           # Gmail app password
+        sync: false
+      - key: DEFAULT_ORG_SLUG
+        sync: false
